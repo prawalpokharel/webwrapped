@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "webwrapped"
+version = "0.1.0"
+description = "Your year on the internet, made from your own browser history. Nothing leaves your laptop."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT AND MPL-2.0" }
+keywords = ["browser", "history", "wrapped", "privacy", "offline", "cli"]
+classifiers = [
+    "Environment :: Console",
+    "License :: OSI Approved :: MIT License",
+    "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+]
+dependencies = ["Pillow>=10.1"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+webwrapped = "webwrapped.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+webwrapped = ["data/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
